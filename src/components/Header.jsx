@@ -10,7 +10,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container">
-        <Brand title="Australian Sanatan Dharma Association" subtitle="Shiv Mandir · Toongabbie" />
+        <Brand title="Shiv Mandir" subtitle="Australian Sanatan Dharma Association" />
 
         <button
           className={`menu-toggle ${open ? "open" : ""}`}

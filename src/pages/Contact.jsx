@@ -1,10 +1,10 @@
 import { useState } from "react";
 import PageBanner from "../components/PageBanner";
 import SectionTitle from "../components/SectionTitle";
-import { InfoCard } from "../components/Cards";
-import { contact, timings, donations } from "../data/siteData";
+import Timetable from "../components/Timetable";
+import { contact, donations } from "../data/siteData";
 
-const enquiryTypes = ["General Enquiry", "Pooja Booking", "Donation / Seva", "Volunteering", "Festival Sponsorship"];
+const enquiryTypes = ["General enquiry", "Pooja booking", "Donation", "Volunteering", "Festival sponsorship"];
 
 const emptyForm = { name: "", phone: "", email: "", subject: enquiryTypes[0], message: "" };
 
@@ -26,53 +26,36 @@ export default function Contact() {
 
   return (
     <>
-      <PageBanner title="Contact Us" subtitle="We would love to hear from you" variant="contact" />
+      <PageBanner title="Contact Us" variant="contact" />
 
-      {/* Contact details + form */}
+      {/* Details + form */}
       <section className="section">
-        <div className="container grid grid-2" style={{ alignItems: "start" }}>
-          <div className="contact-info reveal">
-            <span className="eyebrow">Get in Touch</span>
-            <h2 style={{ marginBottom: "1.5rem" }}>{contact.name} ({contact.shortName})</h2>
-
-            <div className="info-item">
-              <div className="icon">📍</div>
-              <div>
-                <h4>Address</h4>
-                <p>{contact.addressLine1}<br />{contact.addressLine2}</p>
-              </div>
-            </div>
-            <div className="info-item">
-              <div className="icon">📞</div>
-              <div>
-                <h4>Phone</h4>
-                <a href={contact.phoneHref}>{contact.phone}</a>
-              </div>
-            </div>
-            <div className="info-item">
-              <div className="icon">✉️</div>
-              <div>
-                <h4>Email</h4>
-                <a href={contact.emailHref}>{contact.email}</a>
-              </div>
-            </div>
-            <div className="info-item">
-              <div className="icon">🕰️</div>
-              <div>
-                <h4>Mandir Timings</h4>
-                <p>
-                  Mon – Fri: {timings[0].time.replace("  |  ", ", ")}<br />
-                  Sat &amp; Sun: {timings[1].time.replace("  |  ", ", ")}
-                </p>
-              </div>
-            </div>
+        <div className="container grid-2" style={{ alignItems: "start" }}>
+          <div className="reveal">
+            <SectionTitle
+              kicker="Get in Touch"
+              title={contact.name}
+              text="For pooja bookings, donations or general enquiries, please call, email or use the form."
+            />
+            <dl className="contact-details">
+              <dt>Address</dt>
+              <dd>
+                <a href={contact.mapLink} target="_blank" rel="noreferrer">
+                  {contact.addressLine1}<br />{contact.addressLine2}
+                </a>
+              </dd>
+              <dt>Phone</dt>
+              <dd><a href={contact.phoneHref}>{contact.phone}</a></dd>
+              <dt>Email</dt>
+              <dd><a href={contact.emailHref}>{contact.email}</a></dd>
+            </dl>
           </div>
 
           <form className="contact-form reveal" onSubmit={handleSubmit}>
-            <h3>Send Us a Message</h3>
+            <h3>Send a Message</h3>
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor="name">Full Name *</label>
+                <label htmlFor="name">Full name</label>
                 <input type="text" id="name" name="name" value={form.name} onChange={update} required />
               </div>
               <div className="form-group">
@@ -81,22 +64,44 @@ export default function Contact() {
               </div>
             </div>
             <div className="form-group">
-              <label htmlFor="email">Email *</label>
+              <label htmlFor="email">Email</label>
               <input type="email" id="email" name="email" value={form.email} onChange={update} required />
             </div>
             <div className="form-group">
-              <label htmlFor="subject">Enquiry Type</label>
+              <label htmlFor="subject">Enquiry type</label>
               <select id="subject" name="subject" value={form.subject} onChange={update}>
                 {enquiryTypes.map((t) => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div className="form-group">
-              <label htmlFor="message">Message *</label>
+              <label htmlFor="message">Message</label>
               <textarea id="message" name="message" value={form.message} onChange={update} required />
             </div>
             <button type="submit" className="btn btn-primary">Send Message</button>
-            <p className="form-note">Submitting opens your email app with this message ready to send.</p>
+            <p className="form-note">This will open your email application with the message ready to send.</p>
           </form>
+        </div>
+      </section>
+
+      {/* Timings + map */}
+      <section className="section section-white">
+        <div className="container grid-2" style={{ alignItems: "start" }}>
+          <div className="reveal">
+            <SectionTitle kicker="Opening Hours" title="Mandir Timings" />
+            <Timetable />
+            <p className="small-note">Timings may change on festival days.</p>
+          </div>
+          <div className="reveal">
+            <SectionTitle kicker="Location" title="Finding the Mandir" />
+            <div className="map">
+              <iframe
+                src={contact.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title={`Map of ${contact.addressShort}`}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -104,34 +109,23 @@ export default function Contact() {
       <section className="section section-dark" id="donate">
         <div className="container">
           <SectionTitle
-            eyebrow="Daan & Seva"
+            kicker="Daan and Seva"
             title="Support the Mandir"
-            text="Your donations keep the lamps lit — daily puja, festivals, prasad, maintenance and community programs all depend on the support of devotees."
-            light
+            text="The mandir relies on the generosity of devotees for daily puja, festivals, prasad and maintenance."
           />
-          <div className="grid grid-3">
-            {donations.map((d) => <InfoCard key={d.title} {...d} />)}
+          <div className="grid-3">
+            {donations.map((d) => (
+              <div className="donate-box reveal" key={d.title}>
+                <h3>{d.title}</h3>
+                <p>{d.text}</p>
+              </div>
+            ))}
           </div>
-          <p className="timings-note" style={{ marginTop: "2.5rem" }}>
-            For bank transfer details or to donate in person, please call{" "}
-            <a href={contact.phoneHref} style={{ color: "var(--gold-light)" }}>{contact.phone}</a> or email{" "}
-            <a href={contact.emailHref} style={{ color: "var(--gold-light)" }}>{contact.email}</a>.
+          <p style={{ marginTop: "2.5rem", color: "#e0d2c2" }}>
+            For bank transfer details, or to donate in person, please call{" "}
+            <a href={contact.phoneHref} style={{ color: "#fff", fontWeight: 600 }}>{contact.phone}</a> or email{" "}
+            <a href={contact.emailHref} style={{ color: "#fff", fontWeight: 600 }}>{contact.email}</a>.
           </p>
-        </div>
-      </section>
-
-      {/* Map */}
-      <section className="section">
-        <div className="container">
-          <SectionTitle eyebrow="Find Us" title="Location" />
-          <div className="map reveal">
-            <iframe
-              src={contact.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={`Map to ${contact.shortName}, ${contact.addressShort}`}
-            />
-          </div>
         </div>
       </section>
     </>

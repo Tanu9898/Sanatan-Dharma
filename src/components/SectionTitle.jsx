@@ -1,11 +1,8 @@
-export default function SectionTitle({ eyebrow, title, text, light = false }) {
+export default function SectionTitle({ kicker, title, text, center = false }) {
   return (
-    <div className="section-title reveal">
-      <span className="eyebrow" style={light ? { color: "var(--gold-light)" } : undefined}>
-        {eyebrow}
-      </span>
+    <div className={`section-head reveal ${center ? "center" : ""}`}>
+      {kicker && <span className="kicker">{kicker}</span>}
       <h2>{title}</h2>
-      <div className="divider"></div>
       {text && <p>{text}</p>}
     </div>
   );

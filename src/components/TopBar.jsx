@@ -4,12 +4,10 @@ export default function TopBar() {
   return (
     <div className="topbar">
       <div className="container">
-        <span className="hindi">ॐ नमः शिवाय</span>
+        <span className="hide-sm">{contact.addressShort}</span>
         <div className="topbar-links">
-          <a href={contact.phoneHref}>📞 {contact.phone}</a>
-          <span className="hide-sm">
-            <a href={contact.emailHref}>✉️ {contact.email}</a>
-          </span>
+          <a href={contact.phoneHref}>{contact.phone}</a>
+          <a href={contact.emailHref} className="hide-sm">{contact.email}</a>
         </div>
       </div>
     </div>

@@ -37,7 +37,8 @@ Sanatan Dharma/
 │   │   ├── Brand.jsx          Om logo + name
 │   │   ├── PageBanner.jsx     Inner page banner
 │   │   ├── SectionTitle.jsx
-│   │   ├── Cards.jsx          InfoCard, FestivalCard, CTA
+│   │   ├── Cards.jsx          TextColumn, ServiceList, FestivalList, CTA
+│   │   ├── Timetable.jsx      Mandir timings table
 │   │   ├── BackToTop.jsx
 │   │   └── ScrollToTop.jsx
 │   └── pages/

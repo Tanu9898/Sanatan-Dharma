@@ -1,32 +1,35 @@
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
-import { contact, navLinks } from "../data/siteData";
-
-const serviceLinks = ["Rudrabhishek", "Havan & Yagya", "Sanskaar Poojas", "Festivals"];
+import { contact, navLinks, timings } from "../data/siteData";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <Brand title={`${contact.name}`} subtitle={contact.shortName} />
-          <p>A community-run Hindu temple in Toongabbie, NSW, dedicated to Bhagwan Shiva and to the values of Sanatan Dharma.</p>
+          <Brand title="Shiv Mandir" subtitle="Toongabbie, NSW" />
+          <p>
+            {contact.name} is a not-for-profit, volunteer-run Hindu temple serving the community of Western Sydney.
+          </p>
         </div>
 
         <div>
-          <h4>Quick Links</h4>
+          <h4>Pages</h4>
           <ul>
             {navLinks.map((link) => (
               <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
             ))}
+            <li><Link to="/contact#donate">Donate</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4>Services</h4>
+          <h4>Opening Hours</h4>
           <ul>
-            {serviceLinks.map((s) => (
-              <li key={s}><Link to="/services">{s}</Link></li>
+            {timings.slice(0, 2).map((t) => (
+              <li key={t.day}>
+                {t.day}<br />{t.time}<br />{t.time2}
+              </li>
             ))}
           </ul>
         </div>
@@ -34,15 +37,16 @@ export default function Footer() {
         <div>
           <h4>Contact</h4>
           <ul>
-            <li>📍 {contact.addressShort}</li>
-            <li>📞 <a href={contact.phoneHref}>{contact.phone}</a></li>
-            <li>✉️ <a href={contact.emailHref}>{contact.email}</a></li>
+            <li>{contact.addressLine1}<br />{contact.addressLine2}</li>
+            <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+            <li><a href={contact.emailHref}>{contact.email}</a></li>
           </ul>
         </div>
       </div>
 
-      <div className="footer-bottom">
-        © {new Date().getFullYear()} {contact.name} ({contact.shortName}). All rights reserved.
+      <div className="container footer-bottom">
+        <span>© {new Date().getFullYear()} {contact.name} ({contact.shortName})</span>
+        <span>{contact.addressShort}</span>
       </div>
     </footer>
   );

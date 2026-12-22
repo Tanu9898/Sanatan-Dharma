@@ -1,46 +1,41 @@
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import SectionTitle from "../components/SectionTitle";
-import { InfoCard, FestivalCard, CTA } from "../components/Cards";
+import { ServiceList, FestivalList, TextColumn, CTA } from "../components/Cards";
 import { images, templePoojas, sanskaars, festivals, programs, contact } from "../data/siteData";
 
 export default function Services() {
   return (
     <>
-      <PageBanner title="Poojas & Events" subtitle="॥ ॐ नमः शिवाय ॥" hindi variant="services" />
+      <PageBanner title="Poojas & Festivals" variant="services" />
 
       {/* Temple poojas */}
       <section className="section">
         <div className="container">
           <SectionTitle
-            eyebrow="At the Mandir"
+            kicker="At the Mandir"
             title="Temple Poojas"
-            text="Poojas performed at the mandir by our Pandit ji. Please book in advance by phone or email."
+            text="Poojas are performed by the mandir's Pandit ji. Please book in advance by phone or email."
           />
-          <div className="grid grid-3">
-            {templePoojas.map((p) => <InfoCard key={p.title} {...p} />)}
-          </div>
+          <ServiceList items={templePoojas} />
         </div>
       </section>
 
       {/* Sanskaar */}
-      <section className="section section-alt">
-        <div className="container grid grid-2">
-          <div className="about-img reveal">
-            <img src={images.shivParvati} alt="Murti of Shiva and Parvati seated on Nandi" />
-          </div>
-          <div className="about-text reveal">
-            <span className="eyebrow">Sanskaar &amp; Home Services</span>
-            <h2>Ceremonies for Every Stage of Life</h2>
+      <section className="section section-white">
+        <div className="container grid-2">
+          <img className="photo reveal" src={images.shivParvati} alt="Murti of Shiva and Parvati seated on Nandi" />
+          <div className="prose reveal">
+            <span className="kicker">Sanskaar Ceremonies</span>
+            <h2>At the Mandir or at Home</h2>
             <p>
-              Our Pandit ji performs the sixteen sanskaars and other ceremonies according to Vedic tradition — at the
-              mandir or at your home in Sydney.
+              Pandit ji performs sanskaars and family ceremonies according to Vedic tradition, at the mandir or at
+              your home in Sydney.
             </p>
-            <ul className="check-list">
+            <ul className="list-2col" style={{ margin: "1.5rem 0 2rem" }}>
               {sanskaars.map((s) => <li key={s}>{s}</li>)}
             </ul>
-            <br />
-            <Link to="/contact" className="btn btn-primary">Book a Pooja</Link>
+            <Link to="/contact" className="btn btn-primary">Book a Ceremony</Link>
           </div>
         </div>
       </section>
@@ -49,29 +44,27 @@ export default function Services() {
       <section className="section">
         <div className="container">
           <SectionTitle
-            eyebrow="Celebrations"
+            kicker="Calendar"
             title="Festivals Through the Year"
-            text="Exact dates follow the Hindu Panchang and are announced before each festival. Please contact us for the current year's dates."
+            text="Dates follow the Hindu Panchang and change every year. Exact dates are announced before each festival."
           />
-          <div className="grid grid-3">
-            {festivals.map((f) => <FestivalCard key={f.title} {...f} />)}
-          </div>
+          <FestivalList items={festivals} />
         </div>
       </section>
 
       {/* Programs */}
-      <section className="section section-dark">
+      <section className="section section-tint">
         <div className="container">
-          <SectionTitle eyebrow="Community" title="Regular Programs" light />
-          <div className="grid grid-4">
-            {programs.map((p) => <InfoCard key={p.title} {...p} />)}
+          <SectionTitle kicker="Community" title="Regular Programs" />
+          <div className="grid-4">
+            {programs.map((p) => <TextColumn key={p.title} {...p} />)}
           </div>
         </div>
       </section>
 
       <CTA
-        title="Book a Pooja or Sponsor a Festival"
-        text={`Call us on ${contact.phone} or send us a message, and our team will help with dates, samagri and dakshina details.`}
+        title="Book a Pooja"
+        text={`Call ${contact.phone} or send us a message. We will help you with the date, samagri and dakshina.`}
         buttonText="Contact Us"
         to="/contact"
       />

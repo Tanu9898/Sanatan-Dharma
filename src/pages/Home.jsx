@@ -1,109 +1,112 @@
 import { Link } from "react-router-dom";
 import SectionTitle from "../components/SectionTitle";
-import { InfoCard, FestivalCard, CTA } from "../components/Cards";
-import { images, homeServices, timings, homeFestivals, gallery } from "../data/siteData";
+import Timetable from "../components/Timetable";
+import { ServiceList, FestivalList, CTA } from "../components/Cards";
+import { images, contact, timings, homeServices, homeFestivals, gallery } from "../data/siteData";
 
 export default function Home() {
+  const day = new Date().getDay(); // 0 = Sunday, 6 = Saturday
+  const today = day === 0 || day === 6 ? timings[1] : timings[0];
+
   return (
     <>
       {/* Hero */}
       <section className="hero">
-        <div className="container hero-content">
-          <p className="mantra hindi">॥ हर हर महादेव ॥</p>
-          <h1>Welcome to Shiv Mandir, Toongabbie</h1>
-          <p>
-            Australian Sanatan Dharma Association INC — a sacred home for devotees of Bhagwan Shiva and for all
-            who follow the eternal path of Sanatan Dharma in Sydney.
-          </p>
-          <div className="hero-actions">
-            <Link to="/services" className="btn btn-primary">Poojas &amp; Services</Link>
-            <Link to="/contact" className="btn btn-outline">Plan Your Visit</Link>
+        <div className="container">
+          <div className="hero-content">
+            <p className="mantra hindi">ॐ नमः शिवाय</p>
+            <h1>Shiv Mandir, Toongabbie</h1>
+            <p>
+              The Australian Sanatan Dharma Association INC welcomes you to our mandir in Western Sydney, a place of
+              daily worship for Bhagwan Shiva and his family.
+            </p>
+            <div className="hero-actions">
+              <Link to="/services" className="btn btn-saffron">Poojas and Festivals</Link>
+              <Link to="/contact" className="btn btn-light">Visit the Mandir</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About intro */}
-      <section className="section">
-        <div className="container grid grid-2">
-          <div className="about-img reveal">
-            <img src={images.shringar} alt="Shivling adorned with flowers and garlands at Shiv Mandir Toongabbie" />
+      {/* Key info */}
+      <div className="info-strip">
+        <div className="container">
+          <div className="item">
+            <h4>Darshan Today</h4>
+            <p>{today.time}<br />{today.time2}</p>
           </div>
-          <div className="about-text reveal">
-            <span className="eyebrow">About the Mandir</span>
-            <h2>A Spiritual Home for the Community</h2>
+          <div className="item">
+            <h4>Address</h4>
             <p>
-              The Australian Sanatan Dharma Association INC (Shiv Mandir) is a not-for-profit, community-run Hindu
-              temple in Toongabbie, Western Sydney. Our mandir is devoted to Bhagwan Shiva, with daily worship of
-              Maa Parvati, Shri Ganesh and other deities.
+              <a href={contact.mapLink} target="_blank" rel="noreferrer">
+                {contact.addressLine1}<br />{contact.addressLine2}
+              </a>
+            </p>
+          </div>
+          <div className="item">
+            <h4>Enquiries</h4>
+            <p>
+              <a href={contact.phoneHref}>{contact.phone}</a><br />
+              <a href={contact.emailHref}>{contact.email}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Welcome */}
+      <section className="section">
+        <div className="container grid-2">
+          <img className="photo reveal" src={images.shringar} alt="Shivling decorated with flowers and garlands" />
+          <div className="prose reveal">
+            <span className="kicker">Welcome</span>
+            <h2>About the Mandir</h2>
+            <p>
+              The Shiv Mandir in Toongabbie is run by the Australian Sanatan Dharma Association INC, a not-for-profit
+              community organisation. Bhagwan Shiva is worshipped here in the form of the Shivling, together with
+              Maa Parvati, Shri Ganesh and Shri Kartikeya.
             </p>
             <p>
-              Our purpose is simple: to preserve and share the timeless values of Sanatan Dharma — devotion,
-              service, truth and compassion — and to pass this heritage on to the next generation growing up in
-              Australia.
+              Puja and aarti are performed every day. The mandir also hosts the major Hindu festivals through the
+              year and offers sanskaar ceremonies for families. Everyone is welcome to visit.
             </p>
-            <ul className="check-list">
-              <li>Daily puja, abhishek and aarti</li>
-              <li>Festivals celebrated together as one family</li>
-              <li>Sanskaar poojas performed by experienced Pandit ji</li>
-              <li>Open to everyone — all are welcome</li>
-            </ul>
-            <br />
-            <Link to="/about" className="btn btn-primary">Read More</Link>
+            <Link to="/about" className="text-link">More about us</Link>
           </div>
         </div>
       </section>
 
       {/* Services */}
-      <section className="section section-alt">
+      <section className="section section-white">
         <div className="container">
-          <SectionTitle
-            eyebrow="What We Offer"
-            title="Temple Services"
-            text="From daily worship to life's most important ceremonies, the mandir is here to serve you and your family."
-          />
-          <div className="grid grid-4">
-            {homeServices.map((s) => <InfoCard key={s.title} {...s} />)}
+          <div className="head-row">
+            <SectionTitle kicker="Services" title="Poojas at the Mandir" />
+            <Link to="/services" className="text-link">All poojas</Link>
           </div>
-          <div style={{ textAlign: "center", marginTop: "2.5rem" }}>
-            <Link to="/services" className="btn btn-primary">View All Poojas</Link>
-          </div>
+          <ServiceList items={homeServices} />
         </div>
       </section>
 
-      {/* Timings */}
-      <section className="section section-dark">
-        <div className="container">
-          <SectionTitle eyebrow="Darshan" title="Mandir Timings" light />
-          <div className="timings reveal">
-            {timings.map((t) => (
-              <div className="timing-row" key={t.day}>
-                <strong>{t.day}</strong>
-                <span>{t.time}</span>
-              </div>
-            ))}
-            <p className="timings-note">Timings may change on festival days. Please call us before visiting.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Festivals */}
+      {/* Timings + festivals */}
       <section className="section">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Celebrations"
-            title="Major Festivals"
-            text="Every festival at the mandir is a celebration of faith, culture and community. Come with family and friends."
-          />
-          <div className="grid grid-3">
-            {homeFestivals.map((f) => <FestivalCard key={f.title} {...f} />)}
+        <div className="container grid-2" style={{ alignItems: "start" }}>
+          <div className="reveal">
+            <SectionTitle kicker="Opening Hours" title="Mandir Timings" />
+            <Timetable />
+            <p className="small-note">Timings may change on festival days. Please call before visiting.</p>
+          </div>
+          <div className="reveal">
+            <SectionTitle kicker="Calendar" title="Major Festivals" />
+            <FestivalList items={homeFestivals} />
+            <p className="small-note" style={{ marginTop: "1.5rem" }}>
+              <Link to="/services" className="text-link">Full festival calendar</Link>
+            </p>
           </div>
         </div>
       </section>
 
       {/* Gallery */}
-      <section className="section section-alt">
+      <section className="section section-white">
         <div className="container">
-          <SectionTitle eyebrow="Darshan" title="Divine Glimpses" />
+          <SectionTitle kicker="Gallery" title="Darshan" />
           <div className="gallery">
             {gallery.map((g) => (
               <figure className="reveal" key={g.caption}>
@@ -115,24 +118,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Quote */}
-      <section className="section section-dark">
-        <div className="container quote reveal">
+      {/* Mantra */}
+      <section className="section section-tint">
+        <div className="container mantra-block reveal">
           <p className="hindi">
             ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br />
             उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥
           </p>
           <p>
-            We worship the three-eyed Lord Shiva, who nourishes all beings. May He free us from the bondage of death
-            and lead us to immortality. — Maha Mrityunjaya Mantra
+            We worship the three-eyed Lord, who is fragrant and who nourishes all beings. May he free us from death,
+            as a ripe cucumber is freed from its stem, and not from immortality.
           </p>
+          <cite>Maha Mrityunjaya Mantra, Rig Veda 7.59.12</cite>
         </div>
       </section>
 
       <CTA
-        title="Support Your Mandir"
-        text="The mandir runs entirely on the generosity of devotees. Your daan helps with daily puja, festivals, maintenance and community programs."
-        buttonText="Donate / Seva"
+        title="Support the Mandir"
+        text="The mandir is maintained entirely through the donations and seva of devotees. Your contribution supports daily puja, festivals and community programs."
+        buttonText="Make a Donation"
         to="/contact#donate"
       />
     </>
